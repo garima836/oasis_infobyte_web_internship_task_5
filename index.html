@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+    }
+    header {
+      background: #fff;
+      padding: 10px 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      border-bottom: 2px solid #ddd;
+    }
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .save-btn {
+      background: #28a745;
+      color: #fff;
+    }
+    table {
+      flex: 2;
+      width: 100%;
+      background: #fff;
+      border-radius: 5px;
+      overflow: hidden;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #f4f4f4;
+    }
+    .delete-btn {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<header>To-Do List Web App</header>
+
+<div class="container">
+  <form id="taskForm">
+    <input type="text" id="title" placeholder="Title" required>
+    <textarea id="description" placeholder="Description" required></textarea>
+    <button type="submit" class="save-btn">Save</button>
+  </form>
+
+  <table id="taskTable">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+  const form = document.getElementById('taskForm');
+  const titleInput = document.getElementById('title');
+  const descInput = document.getElementById('description');
+  const tableBody = document.querySelector('#taskTable tbody');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const title = titleInput.value.trim();
+    const description = descInput.value.trim();
+
+    if (title && description) {
+      const row = document.createElement('tr');
+
+      row.innerHTML = `
+        <td>${title}</td>
+        <td>${description}</td>
+        <td><button class="delete-btn">X</button></td>
+      `;
+
+      row.querySelector('.delete-btn').addEventListener('click', () => {
+        row.remove();
+      });
+
+      tableBody.appendChild(row);
+
+      titleInput.value = '';
+      descInput.value = '';
+    }
+  });
+</script>
+
+</body>
+</html>
